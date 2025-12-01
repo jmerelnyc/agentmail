@@ -1,0 +1,118 @@
+package cli
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"os"
+
+	"github.com/user/agentmail/internal/format"
+	"github.com/user/agentmail/internal/fsq"
+	"github.com/user/agentmail/internal/receipt"
+)
+
+func runRead(args []string) error {
+	fs := flag.NewFlagSet("read", flag.ContinueOnError)
+	common := addCommonFlags(fs)
+	idFlag := fs.String("id", "", "Message id")
+
+	usage := usageWithFlags(fs, "amq read --me <agent> --id <msg_id> [options]",
+		"Read a message by id.",
+		"",
+		"If the message is in inbox/new, AMQ only moves it to inbox/cur after parse and header validation succeed.",
+		"If the message in inbox/new is corrupt or malformed, AMQ moves it to DLQ and emits a dlq receipt.",
+	)
+	if handled, err := parseFlags(fs, args, usage); err != nil {
+		return err
+	} else if handled {
+		return nil
+	}
+	if err := requireMe(common.Me); err != nil {
+		return err
+	}
+	me, err := normalizeHandle(common.Me)
+	if err != nil {
+		return UsageError("--me: %v", err)
+	}
+	common.Me = me
+	root := resolveRoot(common.Root)
+
+	// Validate handle against config.json
+	if err := validateKnownHandles(root, common.Strict, me); err != nil {
+		return err
+	}
+	validator, err := newHeaderValidator(root, common.Strict)
+	if err != nil {
+		return err
+	}
+
+	filename, err := ensureFilename(*idFlag)
+	if err != nil {
+		return UsageError("--id: %v", err)
+	}
+
+	path, box, err := fsq.FindMessage(root, common.Me, filename)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return NotFoundError("message not found: %s", *idFlag)
+		}
+		return err
+	}
+
+	// Parse first before moving to avoid stuck corrupt messages in cur
+	msg, err := format.ReadMessageFile(path)
+	if err != nil {
+		// If message is corrupt and in new, move to DLQ
+		if box == fsq.BoxNew {
+			moveReadFailureToDLQ(root, common.Me, filename, *idFlag, "parse_error", err.Error(), nil)
+		}
+		return fmt.Errorf("failed to parse message %s: %w", *idFlag, err)
+	}
+	if err := validator.validate(msg.Header); err != nil {
+		if box == fsq.BoxNew {
+			moveReadFailureToDLQ(root, common.Me, filename, *idFlag, "invalid_header", "invalid header: "+err.Error(), &msg.Header)
+		}
+		return fmt.Errorf("invalid message header %s: %w", *idFlag, err)
+	}
+
+	// Move to cur only after successful parse
+	if box == fsq.BoxNew {
+		if err := fsq.MoveNewToCur(root, common.Me, filename); err != nil {
+			return err
+		}
+		emitReceipt(root, common.Me, &inboxItem{
+			ID:     msg.Header.ID,
+			From:   msg.Header.From,
+			Thread: msg.Header.Thread,
+		}, receipt.StageDrained, "")
+	}
+
+	if common.JSON {
+		return writeJSON(os.Stdout, map[string]any{
+			"header": msg.Header,
+			"body":   msg.Body,
+		})
+	}
+
+	if err := writeStdout("%s", msg.Body); err != nil {
+		return err
+	}
+	return nil
+}
+
+func moveReadFailureToDLQ(root, me, filename, fallbackID, reason, detail string, header *format.Header) {
+	if _, err := fsq.MoveToDLQ(root, me, filename, fallbackID, reason, detail); err != nil {
+		_ = writeStderr("warning: failed to move invalid message to DLQ: %v\n", err)
+		return
+	}
+
+	item := &inboxItem{ID: fallbackID}
+	if header != nil {
+		if safeID, ok := safeHeaderID(header.ID); ok {
+			item.ID = safeID
+		}
+		item.From = header.From
+		item.Thread = header.Thread
+	}
+	emitReceipt(root, me, item, receipt.StageDLQ, detail)
+}

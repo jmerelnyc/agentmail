@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"runtime/debug"
+
+	"github.com/user/agentmail/internal/cli"
+)
+
+var version = "dev"
+
+func getVersion() string {
+	// Prefer ldflags-injected version
+	if version != "dev" {
+		return version
+	}
+	// Fall back to Go module version (set by go install)
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return version
+}
+
+func main() {
+	if err := cli.Run(os.Args[1:], getVersion()); err != nil {
+		if _, werr := fmt.Fprintln(os.Stderr, err); werr != nil {
+			os.Exit(1)
+		}
+		os.Exit(cli.GetExitCode(err))
+	}
+}

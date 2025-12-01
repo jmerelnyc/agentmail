@@ -1,0 +1,69 @@
+version: 2
+
+project_name: amq
+
+builds:
+  - id: amq
+    main: ./cmd/amq
+    binary: amq
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    hooks:
+      post:
+        - sh -ceu 'if [ "$2" = darwin ]; then codesign --force --sign - --identifier io.github.user.amq "$1"; fi' _ "{{ .Path }}" "{{ .Os }}"
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  use: github
+  format: "{{ .SHA }}: {{ .Message }}{{ if .Logins }} ({{ .Logins | englishJoin }}){{ end }}"
+  sort: asc
+  filters:
+    exclude:
+      - "^chore(\\([[:word:]-]+\\))?!?:"
+      - "^style(\\([[:word:]-]+\\))?!?:"
+      - "^test(\\([[:word:]-]+\\))?!?:"
+      - "^ci(\\([[:word:]-]+\\))?!?:"
+      - "^Merge "
+  groups:
+    - title: "New Features"
+      regexp: "^.*?feat(\\([[:word:]-]+\\))?!?:.+$"
+      order: 100
+    - title: "Bug Fixes"
+      regexp: "^.*?fix(\\([[:word:]-]+\\))?!?:.+$"
+      order: 200
+    - title: "Documentation"
+      regexp: "^.*?docs(\\([[:word:]-]+\\))?!?:.+$"
+      order: 300
+    - title: "Other"
+      order: 9999
+
+brews:
+  - name: amq
+    repository:
+      owner: user
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/user/agentmail"
+    description: "Agent Message Queue - file-based inter-agent messaging for Claude Code and Codex CLI"
+    license: "MIT"
+    test: |
+      system "#{bin}/amq", "--version"

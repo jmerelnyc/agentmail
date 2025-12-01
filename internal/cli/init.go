@@ -1,0 +1,65 @@
+package cli
+
+import (
+	"flag"
+	"path/filepath"
+	"sort"
+	"time"
+
+	"github.com/user/agentmail/internal/config"
+	"github.com/user/agentmail/internal/format"
+	"github.com/user/agentmail/internal/fsq"
+)
+
+func runInit(args []string) error {
+	fs := flag.NewFlagSet("init", flag.ContinueOnError)
+	rootFlag := fs.String("root", defaultRoot(), "Root directory for the queue")
+	agentsFlag := fs.String("agents", "", "Comma-separated agent handles (required)")
+	forceFlag := fs.Bool("force", false, "Overwrite existing config.json if present")
+
+	usage := usageWithFlags(fs, "amq init --root <path> --agents a,b,c [--force]")
+	if handled, err := parseFlags(fs, args, usage); err != nil {
+		return err
+	} else if handled {
+		return nil
+	}
+
+	agents, err := parseHandles(*agentsFlag)
+	if err != nil {
+		return err
+	}
+	if len(agents) == 0 {
+		return UsageError("--agents is required")
+	}
+	agents = dedupeStrings(agents)
+	sort.Strings(agents)
+
+	root := resolveRoot(*rootFlag)
+	if err := fsq.EnsureRootDirs(root); err != nil {
+		return err
+	}
+
+	for _, agent := range agents {
+		if err := fsq.EnsureAgentDirs(root, agent); err != nil {
+			return err
+		}
+	}
+
+	cfgPath := filepath.Join(root, "meta", "config.json")
+	cfg := config.Config{
+		Version:    format.CurrentVersion,
+		CreatedUTC: time.Now().UTC().Format(time.RFC3339),
+		Agents:     agents,
+	}
+	if err := config.WriteConfig(cfgPath, cfg, *forceFlag); err != nil {
+		return err
+	}
+
+	// Update .gitignore (creates if needed)
+	ensureGitignore(root)
+
+	if err := writeStdout("Initialized AMQ root at %s\n", root); err != nil {
+		return err
+	}
+	return nil
+}

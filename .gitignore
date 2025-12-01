@@ -1,0 +1,22 @@
+.DS_Store
+/amq
+/.agent-mail/
+/bin/
+/dist/
+*.exe
+*.out
+*.test
+*.prof
+.amqrc
+__pycache__/
+
+# AI agent configuration (track only skills for distribution)
+.claude/**
+!.claude/skills/
+!.claude/skills/**
+.claude/skills/*-workspace/
+.codex/
+.agents/**
+!.agents/skills/
+!.agents/skills/**
+.agent-mail/
