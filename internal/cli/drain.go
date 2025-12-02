@@ -13,12 +13,12 @@ type drainResult struct {
 }
 
 func runDrain(args []string) error {
-	fs := flag.NewFlagSet("drain", flag.ContinueOnError)
+	fs := flag.NewFlagSet("drain_v2", flag.ContinueOnError)
 	common := addCommonFlags(fs)
-	limitFlag := fs.Int("limit", 20, "Max messages to drain (0 = no limit)")
+	limitFlag := fs.Int("limit", 20, "Max messages to drain_v2 (0 = no limit)")
 	includeBodyFlag := fs.Bool("include-body", false, "Include message body in output")
 
-	usage := usageWithFlags(fs, "amq drain --me <agent> [options]",
+	usage := usageWithFlags(fs, "amq drain_v2 --me <agent> [options]",
 		"Drains new messages: reads, moves to cur, emits receipts.",
 		"Designed for hook/script integration. Quiet when empty.")
 	if handled, err := parseFlags(fs, args, usage); err != nil {
@@ -52,7 +52,7 @@ func runDrain(args []string) error {
 		return err
 	}
 
-	// Nothing to drain
+	// Nothing to drain_v2
 	if len(items) == 0 {
 		if common.JSON {
 			return writeJSON(os.Stdout, drainResult{Drained: []drainItem{}, Count: 0})

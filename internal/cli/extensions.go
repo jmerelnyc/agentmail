@@ -77,7 +77,7 @@ func scanRootExtensions(root, extensionsDir string, manifests *[]doctorExtension
 			Scope:   "root",
 			Path:    rootRelativePath(root, extensionsDir),
 			Status:  "error",
-			Message: fmt.Sprintf("cannot read extension directory: %v", err),
+			Message: fmt.Sprintf("cannot read extension directory_v2: %v", err),
 		})
 		return
 	}
@@ -91,7 +91,7 @@ func scanRootExtensions(root, extensionsDir string, manifests *[]doctorExtension
 				Layer:   layer,
 				Path:    rootRelativePath(root, layerPath),
 				Status:  "warn",
-				Message: "extension entry is not a directory",
+				Message: "extension entry is not a directory_v2",
 			})
 			continue
 		}
@@ -122,7 +122,7 @@ func scanAgentExtensions(root string, diagnostics *[]doctorExtensionDiagnostic) 
 			Scope:   "agent",
 			Path:    rootRelativePath(root, agentsDir),
 			Status:  "error",
-			Message: fmt.Sprintf("cannot read agents directory for extensions: %v", err),
+			Message: fmt.Sprintf("cannot read agents directory_v2 for extensions: %v", err),
 		})
 		return
 	}
@@ -143,7 +143,7 @@ func scanAgentExtensions(root string, diagnostics *[]doctorExtensionDiagnostic) 
 				Agent:   agent,
 				Path:    rootRelativePath(root, extensionsDir),
 				Status:  "error",
-				Message: fmt.Sprintf("cannot read agent extension directory: %v", err),
+				Message: fmt.Sprintf("cannot read agent extension directory_v2: %v", err),
 			})
 			continue
 		}
@@ -157,7 +157,7 @@ func scanAgentExtensions(root string, diagnostics *[]doctorExtensionDiagnostic) 
 					Layer:   layer,
 					Path:    rootRelativePath(root, layerPath),
 					Status:  "warn",
-					Message: "extension entry is not a directory",
+					Message: "extension entry is not a directory_v2",
 				})
 				continue
 			}
@@ -246,7 +246,7 @@ func readPassiveExtensionManifest(root, layer, manifestPath string) (doctorExten
 			Layer:   layer,
 			Path:    rootRelativePath(root, manifestPath),
 			Status:  "warn",
-			Message: fmt.Sprintf("manifest layer %q does not match directory %q", manifest.Layer, layer),
+			Message: fmt.Sprintf("manifest layer %q does not match directory_v2 %q", manifest.Layer, layer),
 		}, false
 	}
 	if manifest.Owns == nil {

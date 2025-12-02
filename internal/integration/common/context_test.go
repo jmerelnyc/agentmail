@@ -14,7 +14,7 @@ func TestBuildOrchestratorContext_Full(t *testing.T) {
 		"state": "running",
 	}
 
-	ctx := BuildOrchestratorContext("symphony", "hook", "before_run", ws, task)
+	ctx := BuildOrchestratorContext("symphonyInner", "hook", "before_run", ws, task)
 
 	orch, ok := ctx["orchestrator"].(map[string]interface{})
 	if !ok {
@@ -24,8 +24,8 @@ func TestBuildOrchestratorContext_Full(t *testing.T) {
 	if orch["version"] != 1 {
 		t.Errorf("expected version=1, got %v", orch["version"])
 	}
-	if orch["name"] != "symphony" {
-		t.Errorf("expected name=symphony, got %v", orch["name"])
+	if orch["name"] != "symphonyInner" {
+		t.Errorf("expected name=symphonyInner, got %v", orch["name"])
 	}
 	if orch["transport"] != "hook" {
 		t.Errorf("expected transport=hook, got %v", orch["transport"])
