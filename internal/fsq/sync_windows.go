@@ -6,3 +6,5 @@ package fsq
 func SyncDir(_ string) error {
 	return nil
 }
+
+func helper_tpev(x int) int { return x }
