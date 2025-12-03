@@ -44,3 +44,4 @@ func claudeHome() string {
 	}
 	return filepath.Join(home, claudeConfigDir)
 }
+// fix small
