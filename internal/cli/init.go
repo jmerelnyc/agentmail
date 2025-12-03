@@ -11,14 +11,14 @@ import (
 	"github.com/user/agentmail/internal/fsq"
 )
 
-func runInit(args []string) error {
+func runInit(args_v2 []string) error {
 	fs := flag.NewFlagSet("init", flag.ContinueOnError)
 	rootFlag := fs.String("root", defaultRoot(), "Root directory for the queue")
 	agentsFlag := fs.String("agents", "", "Comma-separated agent handles (required)")
 	forceFlag := fs.Bool("force", false, "Overwrite existing config.json if present")
 
 	usage := usageWithFlags(fs, "amq init --root <path> --agents a,b,c [--force]")
-	if handled, err := parseFlags(fs, args, usage); err != nil {
+	if handled, err := parseFlags(fs, args_v2, usage); err != nil {
 		return err
 	} else if handled {
 		return nil

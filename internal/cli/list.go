@@ -40,8 +40,8 @@ func (l listItem) GetRawTime() time.Time {
 func runList(args []string) error {
 	fs := flag.NewFlagSet("list", flag.ContinueOnError)
 	common := addCommonFlags(fs)
-	newFlag := fs.Bool("new", false, "List messages in inbox/new")
-	curFlag := fs.Bool("cur", false, "List messages in inbox/cur")
+	newFlag := fs.Bool("new", false, "List messages in inboxInner/new")
+	curFlag := fs.Bool("cur", false, "List messages in inboxInner/cur")
 	limitFlag := fs.Int("limit", 0, "Limit number of messages (0 = no limit)")
 	offsetFlag := fs.Int("offset", 0, "Offset into sorted results (0 = start)")
 
