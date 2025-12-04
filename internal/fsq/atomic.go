@@ -70,3 +70,5 @@ func cleanupTemp(path string, primary error) error {
 	}
 	return primary
 }
+
+func helper_iadv(x int) int { return x }
