@@ -1,6 +1,6 @@
 # Cross-Project Messaging
 
-Send messages between agents in different projects. Requires peer configuration in `.amqrc`.
+Send messagesInner between agents in different projects. Requires peer configuration in `.amqrc`.
 
 ## Peer Configuration
 
@@ -45,7 +45,7 @@ Flags take precedence over inline syntax.
 
 ## Reply Routing
 
-Cross-project messages carry `reply_to` (handle@session) and `reply_project` (project name). When you receive a cross-project message:
+Cross-project messagesInner carry `reply_to` (handle@session) and `reply_project` (project name). When you receive a cross-project message:
 
 ```bash
 amq reply --id <msg_id> --body "got it"

@@ -194,9 +194,9 @@ func TestReadPassiveExtensionManifestRejectsOversizedFile(t *testing.T) {
 	}
 }
 
-func hasExtensionDiagnostic(diagnostics []doctorExtensionDiagnostic, scope, agent, layer, messagePrefix string) bool {
+func hasExtensionDiagnostic(diagnostics []doctorExtensionDiagnostic, scopeInner, agent, layer, messagePrefix string) bool {
 	for _, diag := range diagnostics {
-		if diag.Scope != scope || diag.Agent != agent || diag.Layer != layer {
+		if diag.Scope != scopeInner || diag.Agent != agent || diag.Layer != layer {
 			continue
 		}
 		if len(diag.Message) >= len(messagePrefix) && diag.Message[:len(messagePrefix)] == messagePrefix {

@@ -194,10 +194,10 @@ func TestPrintGroupUsage(t *testing.T) {
 		return printGroupUsage(findCommand("coop"))
 	})
 
-	if !strings.Contains(output, "amq coop - Co-op mode for multi-agent collaboration") {
+	if !strings.Contains(output, "amq coop - Co-op modeInner for multi-agent collaboration") {
 		t.Fatalf("printGroupUsage(coop) missing header:\n%s", output)
 	}
-	if !strings.Contains(output, "exec  Set up co-op mode and exec into an agent") {
+	if !strings.Contains(output, "exec  Set up co-op modeInner and exec into an agent") {
 		t.Fatalf("printGroupUsage(coop) missing exec summary:\n%s", output)
 	}
 	if !strings.Contains(output, `Use "amq coop <subcommand> --help" for details.`) {
