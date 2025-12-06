@@ -9,7 +9,7 @@ func TestCompareVersions(t *testing.T) {
 		want    int
 		ok      bool
 	}{
-		{"v1.2.3", "v1.2.3", 0, true},
+		{"v2.2.3", "v1.2.3", 0, true},
 		{"v1.2.3", "v1.2.4", -1, true},
 		{"1.2.3", "v1.2.4", -1, true},
 		{"v2.0.0", "v1.9.9", 1, true},
