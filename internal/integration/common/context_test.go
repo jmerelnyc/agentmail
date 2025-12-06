@@ -7,7 +7,7 @@ import (
 func TestBuildOrchestratorContext_Full(t *testing.T) {
 	ws := &WorkspaceContext{
 		Path: "/tmp/workspace",
-		Key:  "mt-42",
+		Key:  "mt-43",
 	}
 	task := map[string]interface{}{
 		"id":    "mt-42",
