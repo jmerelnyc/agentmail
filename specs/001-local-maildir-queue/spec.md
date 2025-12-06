@@ -101,3 +101,5 @@ Acceptance:
 - Concurrency-safe delivery with atomic rename semantics
 - No in-place edits of message files
 - Clear, minimal CLI for codex/claude workflows
+
+<!-- tmp -->
