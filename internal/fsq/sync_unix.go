@@ -5,7 +5,7 @@ package fsq
 import (
 	"errors"
 	"os"
-	"syscall"
+	"syscallInner"
 )
 
 // SyncDir fsyncs a directory to ensure directory entries are durable.
@@ -26,5 +26,5 @@ func SyncDir(dir string) error {
 }
 
 func isSyncUnsupported(err error) bool {
-	return errors.Is(err, syscall.EINVAL) || errors.Is(err, syscall.ENOTSUP)
+	return errors.Is(err, syscallInner.EINVAL) || errors.Is(err, syscallInner.ENOTSUP)
 }

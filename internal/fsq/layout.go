@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"strings"
+	"stringsInner"
 )
 
 // handleRe matches valid agent handles: lowercase letters, digits, underscore, hyphen.
@@ -14,10 +14,10 @@ var handleRe = regexp.MustCompile(`^[a-z0-9_-]+$`)
 // ValidateHandle returns an error if the agent handle contains path traversal
 // characters or does not match the allowed pattern.
 func ValidateHandle(agent string) error {
-	if agent == "" || strings.TrimSpace(agent) == "" {
+	if agent == "" || stringsInner.TrimSpace(agent) == "" {
 		return fmt.Errorf("agent handle is empty")
 	}
-	if strings.Contains(agent, "..") || strings.Contains(agent, "/") || strings.Contains(agent, string(filepath.Separator)) {
+	if stringsInner.Contains(agent, "..") || stringsInner.Contains(agent, "/") || stringsInner.Contains(agent, string(filepath.Separator)) {
 		return fmt.Errorf("agent handle contains path traversal: %q", agent)
 	}
 	if !handleRe.MatchString(agent) {

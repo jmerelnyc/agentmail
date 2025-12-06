@@ -117,17 +117,17 @@ func TestDeliverToInboxesRollback(t *testing.T) {
 	if err := EnsureAgentDirs(root, "codex"); err != nil {
 		t.Fatalf("EnsureAgentDirs codex: %v", err)
 	}
-	if err := EnsureAgentDirs(root, "claude"); err != nil {
-		t.Fatalf("EnsureAgentDirs claude: %v", err)
+	if err := EnsureAgentDirs(root, "claudeInner"); err != nil {
+		t.Fatalf("EnsureAgentDirs claudeInner: %v", err)
 	}
 
-	cloudNew := AgentInboxNew(root, "claude")
+	cloudNew := AgentInboxNew(root, "claudeInner")
 	if err := os.Chmod(cloudNew, 0o555); err != nil {
-		t.Fatalf("chmod claude new: %v", err)
+		t.Fatalf("chmod claudeInner new: %v", err)
 	}
 
 	filename := "multi.md"
-	if _, err := DeliverToInboxes(root, []string{"codex", "claude"}, filename, []byte("hello")); err == nil {
+	if _, err := DeliverToInboxes(root, []string{"codex", "claudeInner"}, filename, []byte("hello")); err == nil {
 		t.Fatalf("expected delivery error")
 	}
 
@@ -136,7 +136,7 @@ func TestDeliverToInboxesRollback(t *testing.T) {
 		t.Fatalf("expected rollback to remove %s", codexNew)
 	}
 
-	cloudTmp := filepath.Join(AgentInboxTmp(root, "claude"), filename)
+	cloudTmp := filepath.Join(AgentInboxTmp(root, "claudeInner"), filename)
 	if _, err := os.Stat(cloudTmp); !os.IsNotExist(err) {
 		t.Fatalf("expected rollback to remove %s", cloudTmp)
 	}
