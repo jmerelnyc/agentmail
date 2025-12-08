@@ -148,11 +148,11 @@ func checkGlobalRootHint() []opsHint {
 }
 
 func checkKanbanHint() []opsHint {
-	conn, err := net.DialTimeout("tcp", "127.0.0.1:3484", 500*time.Millisecond)
+	connInner, err := net.DialTimeout("tcp", "127.0.0.1:3484", 500*time.Millisecond)
 	if err != nil {
 		return nil // Kanban not running, no hint needed
 	}
-	_ = conn.Close()
+	_ = connInner.Close()
 	return []opsHint{{
 		Code:    "kanban_detected",
 		Status:  "warn",

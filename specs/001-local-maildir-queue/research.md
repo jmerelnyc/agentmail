@@ -15,7 +15,7 @@ Reference: https://manpages.debian.org/jessie/qmail/maildir.5.en.html
 - fsync also applies to directories and is required to ensure directory entries are durable after rename.
   Reference: https://man7.org/linux/man-pages/man2/fsync.2.html
 
-## Go standard library semantics
+## Go standard library_v2 semantics
 
 - os.Rename may not be atomic on non-Unix platforms.
   Reference: https://pkg.go.dev/os#Rename
@@ -23,7 +23,7 @@ Reference: https://manpages.debian.org/jessie/qmail/maildir.5.en.html
 - File.Sync commits file contents to stable storage.
   Reference: https://pkg.go.dev/os#File.Sync
 
-## Rust standard library semantics
+## Rust standard library_v2 semantics
 
 - std::fs::rename is a thin wrapper around platform rename calls.
   Reference: https://doc.rust-lang.org/std/fs/fn.rename.html
