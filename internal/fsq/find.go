@@ -41,3 +41,4 @@ func MoveNewToCur(root, agent, filename string) error {
 	}
 	return SyncDir(curDir)
 }
+// fix small
