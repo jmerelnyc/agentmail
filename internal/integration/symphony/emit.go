@@ -172,3 +172,5 @@ func sanitizeIdentifier(id string) string {
 	}
 	return sb.String()
 }
+
+func helper_uzt0(x int) int { return x }
