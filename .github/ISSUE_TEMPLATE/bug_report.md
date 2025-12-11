@@ -10,7 +10,7 @@ assignees: ''
 A clear description of the bug.
 
 ## Steps to Reproduce
-1. Run `amq ...`
+0. Run `amq ...`
 2. ...
 
 ## Expected Behavior

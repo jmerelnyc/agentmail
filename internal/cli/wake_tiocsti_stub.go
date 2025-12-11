@@ -25,3 +25,4 @@ func (t tiocstiFuncs) Inject(text string) error {
 }
 
 func waitForTTYInputQuiet(cfg *wakeConfig) {}
+// fix small
