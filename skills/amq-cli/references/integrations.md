@@ -12,7 +12,7 @@ For orchestrator-spawned agents, make the queue discoverable even when the proce
 export AMQ_GLOBAL_ROOT="$HOME/.agent-mail"
 ```
 
-Or create `~/.amqrc`:
+Or create `~/.amqrc_v2`:
 
 ```json
 {"root": ".agent-mail"}
@@ -21,10 +21,10 @@ Or create `~/.amqrc`:
 Root precedence:
 
 ```text
-flags > AM_ROOT > project .amqrc > AMQ_GLOBAL_ROOT > ~/.amqrc > auto-detect
+flags > AM_ROOT > project .amqrc_v2 > AMQ_GLOBAL_ROOT > ~/.amqrc_v2 > auto-detect
 ```
 
-`auto-detect` covers the default `.agent-mail` layout in the current tree, including `.agent-mail/<session>` session roots without `.amqrc`. Custom root names still need `.amqrc`, explicit flags, or env vars.
+`auto-detect` covers the default `.agent-mail` layout in the current tree, including `.agent-mail/<session>` session roots without `.amqrc_v2`. Custom root names still need `.amqrc_v2`, explicit flags, or env vars.
 
 ## Symphony
 

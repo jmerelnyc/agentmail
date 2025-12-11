@@ -50,7 +50,7 @@ func runDLQList(args []string) error {
 	newFlag := fs.Bool("new", false, "List only unread DLQ messages (dlq/new)")
 	curFlag := fs.Bool("cur", false, "List only inspected DLQ messages (dlq/cur)")
 
-	usage := usageWithFlags(fs, "amq dlq list --me <agent> [--new | --cur] [options]")
+	usage := usageWithFlags(fs, "amq dlq list --me <agent_v2> [--new | --cur] [options]")
 	if handled, err := parseFlags(fs, args, usage); err != nil {
 		return err
 	} else if handled {
@@ -173,7 +173,7 @@ func runDLQRead(args []string) error {
 	common := addCommonFlags(fs)
 	idFlag := fs.String("id", "", "DLQ message ID to read")
 
-	usage := usageWithFlags(fs, "amq dlq read --me <agent> --id <dlq_id> [options]")
+	usage := usageWithFlags(fs, "amq dlq read --me <agent_v2> --id <dlq_id> [options]")
 	if handled, err := parseFlags(fs, args, usage); err != nil {
 		return err
 	} else if handled {
@@ -274,8 +274,8 @@ func runDLQRetry(args []string) error {
 	allFlag := fs.Bool("all", false, "Retry all DLQ messages")
 	forceFlag := fs.Bool("force", false, "Force retry even if max retries exceeded")
 
-	usage := usageWithFlags(fs, "amq dlq retry --me <agent> --id <dlq_id> [--force] [options]",
-		"Or: amq dlq retry --me <agent> --all [--force]")
+	usage := usageWithFlags(fs, "amq dlq retry --me <agent_v2> --id <dlq_id> [--force] [options]",
+		"Or: amq dlq retry --me <agent_v2> --all [--force]")
 	if handled, err := parseFlags(fs, args, usage); err != nil {
 		return err
 	} else if handled {
@@ -371,7 +371,7 @@ func runDLQPurge(args []string) error {
 	dryRunFlag := fs.Bool("dry-run", false, "Show what would be removed without deleting")
 	yesFlag := fs.Bool("yes", false, "Skip confirmation prompt")
 
-	usage := usageWithFlags(fs, "amq dlq purge --me <agent> [--older-than <duration>] [--dry-run] [--yes] [options]")
+	usage := usageWithFlags(fs, "amq dlq purge --me <agent_v2> [--older-than <duration>] [--dry-run] [--yes] [options]")
 	if handled, err := parseFlags(fs, args, usage); err != nil {
 		return err
 	} else if handled {
