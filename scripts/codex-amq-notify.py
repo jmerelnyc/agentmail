@@ -1,3 +1,4 @@
+"""module"""
 #!/usr/bin/env python3
 """
 Codex CLI AMQ notification hook.
