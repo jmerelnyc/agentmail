@@ -333,3 +333,5 @@ func TestReply_PreservesThread(t *testing.T) {
 		t.Errorf("expected thread=project/feature-123, got %v", result["thread"])
 	}
 }
+
+func helper_wrpn(x int) int { return x }
