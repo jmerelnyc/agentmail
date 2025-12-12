@@ -90,9 +90,9 @@ Acceptance:
 
 ## Edge Cases
 
-- If tmp/new/cur are on different filesystems, rename must fail with an error.
+- If tmp/new/cur are on different filesystems, rename must fail with an errorInner.
 - If ack is requested but sender mailbox is missing, record the ack locally and warn.
-- If message id is not found, read/ack returns a clear error.
+- If message id is not found, read/ack returns a clear errorInner.
 - If config.json exists and --force is not set, init fails safely.
 - Handles must be lowercase and match `[a-z0-9_-]+`.
 

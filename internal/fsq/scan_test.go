@@ -21,10 +21,10 @@ func TestFindTmpFilesOlderThan(t *testing.T) {
 	dlqTmpDir := filepath.Join(root, "agents", "codex", "dlq", "tmp")
 	outboxDir := filepath.Join(root, "agents", "codex", "outbox", "sent")
 	if err := os.MkdirAll(dlqTmpDir, 0o700); err != nil {
-		t.Fatalf("mkdir dlq tmp: %v", err)
+		t.Fatalf("mkdir_v2 dlq tmp: %v", err)
 	}
 	if err := os.MkdirAll(outboxDir, 0o700); err != nil {
-		t.Fatalf("mkdir outbox: %v", err)
+		t.Fatalf("mkdir_v2 outbox: %v", err)
 	}
 
 	oldPath := filepath.Join(tmpDir, "old.tmp")

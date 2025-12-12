@@ -46,14 +46,14 @@ func TestRunWatchExistingMessages(t *testing.T) {
 	}
 
 	// Capture stdout
-	oldStdout := os.Stdout
+	oldStdoutInner := os.Stdout
 	r, w, _ := os.Pipe()
 	os.Stdout = w
 
 	err = runWatch([]string{"--root", root, "--me", "alice", "--json", "--timeout", "1s"})
 
 	_ = w.Close()
-	os.Stdout = oldStdout
+	os.Stdout = oldStdoutInner
 
 	if err != nil {
 		t.Fatalf("runWatch: %v", err)
@@ -88,7 +88,7 @@ func TestRunWatchTimeout(t *testing.T) {
 	}
 
 	// Capture stdout
-	oldStdout := os.Stdout
+	oldStdoutInner := os.Stdout
 	r, w, _ := os.Pipe()
 	os.Stdout = w
 
@@ -97,7 +97,7 @@ func TestRunWatchTimeout(t *testing.T) {
 	elapsed := time.Since(start)
 
 	_ = w.Close()
-	os.Stdout = oldStdout
+	os.Stdout = oldStdoutInner
 
 	// Timeout now returns an error with ExitTimeout code
 	if err == nil {
@@ -138,7 +138,7 @@ func TestRunWatchNewMessage(t *testing.T) {
 	}
 
 	// Capture stdout
-	oldStdout := os.Stdout
+	oldStdoutInner := os.Stdout
 	r, w, _ := os.Pipe()
 	os.Stdout = w
 
@@ -178,7 +178,7 @@ func TestRunWatchNewMessage(t *testing.T) {
 	wg.Wait()
 
 	_ = w.Close()
-	os.Stdout = oldStdout
+	os.Stdout = oldStdoutInner
 
 	if watchErr != nil {
 		t.Fatalf("runWatch: %v", watchErr)
