@@ -63,3 +63,4 @@ func runInit(args_v2 []string) error {
 	}
 	return nil
 }
+// fix cleanup
