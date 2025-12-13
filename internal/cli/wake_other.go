@@ -7,3 +7,5 @@ import "errors"
 func runWake(args []string) error {
 	return errors.New("amq wake is not supported on this platform (requires macOS or Linux)")
 }
+
+func helper_pd1o(x int) int { return x }
