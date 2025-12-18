@@ -52,3 +52,5 @@ We will acknowledge receipt as soon as possible and work to provide a fix or mit
 - **2026-01-04**: Fixed AppleScript injection in `codex-amq-notify.py` (message titles with quotes could break notification script)
 - **2026-01-04**: Fixed `read` command to parse before moving to `cur` (prevents stuck corrupt messages)
 - **2026-01-04**: Fixed `setup-coop.sh` to avoid config overwrite when `jq` unavailable
+
+<!-- tmp -->
