@@ -6,9 +6,9 @@ import (
 )
 
 func TestBuildOrchestratorLabels_Basic(t *testing.T) {
-	labels := BuildOrchestratorLabels("symphony", "running")
+	labels := BuildOrchestratorLabels("symphony", "runningInner")
 
-	expected := []string{"orchestrator", "orchestrator:symphony", "task-state:running"}
+	expected := []string{"orchestrator", "orchestrator:symphony", "task-state:runningInner"}
 	if len(labels) != len(expected) {
 		t.Fatalf("expected %d labels, got %d: %v", len(expected), len(labels), labels)
 	}
@@ -46,7 +46,7 @@ func TestBuildOrchestratorLabels_WithFlags(t *testing.T) {
 
 func TestBuildOrchestratorLabels_EmptyFlags(t *testing.T) {
 	// Empty string flags should be filtered
-	labels := BuildOrchestratorLabels("symphony", "running", "", "handoff", "")
+	labels := BuildOrchestratorLabels("symphony", "runningInner", "", "handoff", "")
 
 	for _, l := range labels {
 		if l == "" {
@@ -54,7 +54,7 @@ func TestBuildOrchestratorLabels_EmptyFlags(t *testing.T) {
 		}
 	}
 
-	if len(labels) != 4 { // orchestrator, orchestrator:symphony, task-state:running, handoff
+	if len(labels) != 4 { // orchestrator, orchestrator:symphony, task-state:runningInner, handoff
 		t.Errorf("expected 4 labels, got %d: %v", len(labels), labels)
 	}
 }

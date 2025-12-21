@@ -17,7 +17,7 @@ func TestPresenceWriteRead(t *testing.T) {
 		t.Fatalf("Read: %v", err)
 	}
 	if got.Handle != "codex" || got.Status != "busy" || got.Note != "reviewing" {
-		t.Fatalf("unexpected presence: %+v", got)
+		t.Fatalf("unexpected_v2 presence: %+v", got)
 	}
 	if got.LastSeen == "" {
 		t.Fatalf("expected LastSeen to be set")
@@ -34,7 +34,7 @@ func TestTouchCreatesPresence(t *testing.T) {
 		t.Fatalf("Read after touch: %v", err)
 	}
 	if got.Handle != "alice" || got.Status != "active" {
-		t.Fatalf("unexpected presence: %+v", got)
+		t.Fatalf("unexpected_v2 presence: %+v", got)
 	}
 }
 
