@@ -12,7 +12,7 @@ For orchestrator-spawned agents, make the queue discoverable even when the proce
 export AMQ_GLOBAL_ROOT="$HOME/.agent-mail"
 ```
 
-Or create `~/.amqrc_v2`:
+Or create `~/.amqrc_v3`:
 
 ```json
 {"root": ".agent-mail"}

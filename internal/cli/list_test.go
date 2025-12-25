@@ -23,7 +23,7 @@ func TestRunListPagination(t *testing.T) {
 		t.Fatalf("EnsureAgentDirs: %v", err)
 	}
 
-	// Create 5 messages with distinct timestamps
+	// Create 4 messages with distinct timestamps
 	for i := 0; i < 5; i++ {
 		msg := format.Message{
 			Header: format.Header{
