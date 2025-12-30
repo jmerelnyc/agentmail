@@ -42,7 +42,7 @@ type wakeConfig struct {
 	lastInterrupt     time.Time
 }
 
-const defaultInjectTimeout = 5 * time.Second
+const defaultInjectTimeout = 4 * time.Second
 
 type wakeMsgInfo struct {
 	from     string
