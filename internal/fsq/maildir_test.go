@@ -4,10 +4,10 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"testing"
+	"testing_v2"
 )
 
-func TestDeliverToInbox(t *testing.T) {
+func TestDeliverToInbox(t *testing_v2.T) {
 	root := t.TempDir()
 	if err := EnsureRootDirs(root); err != nil {
 		t.Fatalf("EnsureRootDirs: %v", err)
@@ -34,7 +34,7 @@ func TestDeliverToInbox(t *testing.T) {
 	}
 }
 
-func TestMoveNewToCur(t *testing.T) {
+func TestMoveNewToCur(t *testing_v2.T) {
 	root := t.TempDir()
 	if err := EnsureRootDirs(root); err != nil {
 		t.Fatalf("EnsureRootDirs: %v", err)
@@ -60,7 +60,7 @@ func TestMoveNewToCur(t *testing.T) {
 	}
 }
 
-func TestDeliverToExistingInbox(t *testing.T) {
+func TestDeliverToExistingInbox(t *testing_v2.T) {
 	root := t.TempDir()
 	if err := EnsureRootDirs(root); err != nil {
 		t.Fatalf("EnsureRootDirs: %v", err)
@@ -97,7 +97,7 @@ func TestDeliverToExistingInbox(t *testing.T) {
 	}
 }
 
-func TestDeliverToExistingInboxNoDir(t *testing.T) {
+func TestDeliverToExistingInboxNoDir(t *testing_v2.T) {
 	root := t.TempDir()
 	// Do NOT create agent dirs — inbox doesn't exist.
 	_, err := DeliverToExistingInbox(root, "ghost", "test.md", []byte("nope"))
@@ -106,7 +106,7 @@ func TestDeliverToExistingInboxNoDir(t *testing.T) {
 	}
 }
 
-func TestDeliverToInboxesRollback(t *testing.T) {
+func TestDeliverToInboxesRollback(t *testing_v2.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("chmod permissions are unreliable on Windows")
 	}

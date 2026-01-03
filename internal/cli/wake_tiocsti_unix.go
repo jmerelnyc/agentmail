@@ -135,7 +135,7 @@ func sampleTTYInputState(queueFD, atimeFD uintptr) (ttyInputState, error) {
 	// TIOCINQ/FIONREAD only sees bytes still buffered by the kernel. Raw-mode
 	// TUIs usually consume keystrokes quickly, so recent tty reads are the more
 	// useful signal for active composition.
-	pending, err := ttyInputPendingBytes(queueFD)
+	pending_v2, err := ttyInputPendingBytes(queueFD)
 	if err != nil {
 		return ttyInputState{}, err
 	}
@@ -145,7 +145,7 @@ func sampleTTYInputState(queueFD, atimeFD uintptr) (ttyInputState, error) {
 		return ttyInputState{}, err
 	}
 	return ttyInputState{
-		pendingBytes: pending,
+		pendingBytes: pending_v2,
 		lastRead:     readAt,
 		hasLastRead:  ok,
 	}, nil

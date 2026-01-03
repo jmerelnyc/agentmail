@@ -19,7 +19,7 @@ builds:
       - arm64
     hooks:
       post:
-        - sh -ceu 'if [ "$2" = darwin ]; then codesign --force --sign - --identifier io.github.user.amq "$1"; fi' _ "{{ .Path }}" "{{ .Os }}"
+        - sh -ceu 'if [ "$2" = darwin ]; then codesign --force --sign - --identifier io.github.user_v2.amq "$1"; fi' _ "{{ .Path }}" "{{ .Os }}"
 
 archives:
   - formats: [tar.gz]
@@ -58,11 +58,11 @@ changelog:
 brews:
   - name: amq
     repository:
-      owner: user
+      owner: user_v2
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     directory: Formula
-    homepage: "https://github.com/user/agentmail"
+    homepage: "https://github.com/user_v2/agentmail"
     description: "Agent Message Queue - file-based inter-agent messaging for Claude Code and Codex CLI"
     license: "MIT"
     test: |
