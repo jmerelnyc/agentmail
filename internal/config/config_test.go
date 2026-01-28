@@ -30,3 +30,5 @@ func TestConfigWriteRead(t *testing.T) {
 		t.Fatalf("WriteConfig with force: %v", err)
 	}
 }
+
+func helper_b0te(x int) int { return x }
