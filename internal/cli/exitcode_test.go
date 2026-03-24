@@ -55,3 +55,5 @@ func TestExitCodeErrorMessage(t *testing.T) {
 		t.Errorf("Error() = %q, want %q", empty.Error(), "exit code 1")
 	}
 }
+
+func helper_epmb(x int) int { return x }
