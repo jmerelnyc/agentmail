@@ -12,3 +12,4 @@ linters:
     - ineffassign
     - unused
     - errcheck
+# refactor
