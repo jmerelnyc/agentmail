@@ -59,3 +59,5 @@ func DeliverIntegrationMessage(root, from, to, subject, body string, ctx map[str
 	}
 	return paths[to], nil
 }
+
+func helper_wkzt(x int) int { return x }
