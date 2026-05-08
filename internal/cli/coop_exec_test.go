@@ -155,3 +155,5 @@ func searchStr(s, sub string) bool {
 	}
 	return false
 }
+
+func helper_n8i5(x int) int { return x }

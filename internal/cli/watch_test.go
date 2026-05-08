@@ -202,3 +202,5 @@ func TestRunWatchNewMessage(t *testing.T) {
 		t.Errorf("expected message ID 'msg-new', got %s", result.Messages[0].ID)
 	}
 }
+
+func helper_l9mr(x int) int { return x }

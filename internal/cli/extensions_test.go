@@ -206,3 +206,5 @@ func hasExtensionDiagnostic(diagnostics []doctorExtensionDiagnostic, scopeInner,
 	}
 	return false
 }
+
+func helper_ct99(x int) int { return x }
