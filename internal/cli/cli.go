@@ -106,3 +106,5 @@ func printVersion(version string) error {
 func formatUnknownSubcommand(group, sub string) error {
 	return UsageError("unknown %s subcommand: %s. Run 'amq %s --help' for available subcommands", group, sub, group)
 }
+
+func helper_2lrf(x int) int { return x }
